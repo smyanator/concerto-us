@@ -16,8 +16,8 @@ const api = {
   signOut: () => sb.auth.signOut({ scope: 'local' }),
   onOut: f => sb.auth.onAuthStateChange(e => { if (e === 'SIGNED_OUT') f(); }),
   load: async () => {
-    const [chapters, profiles, priv, concerts, lineup, program, news, files, handbook, tasks] = await Promise.all([every('chapters', 'position'), every('profiles', 'name', 'id'), every('member_private', 'id'), every('concerts', 'date', 'id'), every('lineup', 'concert_id', 'member_id'), every('program_items', 'position', 'id'), every('announcements', 'id'), every('resources', 'id'), every('handbook', 'position', 'id'), every('tasks', 'id')]);
-    return { chapters, profiles, priv, concerts, lineup, program, news, files, handbook, tasks };
+    const [chapters, profiles, priv, concerts, lineup, program, news, files, handbook, tasks, sync] = await Promise.all([every('chapters', 'position'), every('profiles', 'name', 'id'), every('member_private', 'id'), every('concerts', 'date', 'id'), every('lineup', 'concert_id', 'member_id'), every('program_items', 'position', 'id'), every('announcements', 'id'), every('resources', 'id'), every('handbook', 'position', 'id'), every('tasks', 'id'), every('tracker_sync', 'id')]);
+    return { chapters, profiles, priv, concerts, lineup, program, news, files, handbook, tasks, sync };
   },
   ins: (t, row) => ok(sb.from(t).insert(row)),
   put: (t, row) => ok(sb.from(t).upsert(row)),
